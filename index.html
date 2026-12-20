@@ -22,12 +22,12 @@ p{line-height:1.65;color:var(--ink);margin-bottom:12px}
 #qo{position:relative}.opt.half{display:inline-block;width:47%;margin-right:2%;text-align:center}.opt.bad{border-color:var(--berry);opacity:.55}.opt.good{border-color:var(--gold);background:#2b3a2e}
 #fb{min-height:3.2em;margin-top:12px}
 .step{font-size:.85rem;color:var(--gold);margin-bottom:6px}
-#tree{width:min(62vw,250px);display:block;margin:0 auto 6px;overflow:visible}
+.tw{position:relative;width:min(62vw,250px);margin:0 auto 6px}#tree{width:100%;display:block;overflow:visible}
 .bulb{fill:#3b4a5c;transition:fill .4s}.bulb.lit{fill:var(--gold);filter:drop-shadow(0 0 6px #f4c95d)}
-.orn{opacity:0;pointer-events:none}#tree.photos .orn{opacity:1;pointer-events:auto;cursor:pointer}
-.orn .b{fill:var(--berry);stroke:var(--gold);stroke-width:2}.orn.seen .b{fill:#7a2a31}
-#tree.photos .orn:not(.seen) .b{animation:pulse 1.6s infinite}
-@keyframes pulse{50%{stroke-width:5}}
+.orn{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;padding:0;border-radius:50%;border:3px solid var(--gold);background:var(--berry);font-size:1rem;line-height:1;opacity:0;pointer-events:none;cursor:pointer}.tw.photos .orn{opacity:1;pointer-events:auto}
+.orn.seen{background:#7a2a31}
+.tw.photos .orn:not(.seen){animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #f4c95d66}}
 .v{background:var(--card);border:1.5px solid #34506f;border-radius:14px;padding:16px;margin-top:12px}
 .v h3{font-size:1.05rem;color:var(--snow);margin-bottom:4px}.v p{margin:0 0 10px;font-size:.92rem}
 .v .btn{margin:0;padding:11px;background:var(--pine)}.v.done{border-color:var(--gold)}.v.done .btn{background:transparent;color:var(--gold);cursor:default}
@@ -50,6 +50,16 @@ p{line-height:1.65;color:var(--ink);margin-bottom:12px}
 .deco{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end;font-size:2.2rem;padding:0 6px}
 .deco span:nth-child(1){font-size:3.4rem}.deco span:nth-child(3){font-size:3rem}
 @media (prefers-reduced-motion:reduce){.fly{animation:none;left:12%}.stars{animation:none}}
+main{padding:14px 18px 96px}
+#s-quiz .tw{width:min(36vw,130px);margin-bottom:2px}
+#s-tree .tw{width:min(50vw,200px)}
+#s-quiz h2{font-size:1.35rem;margin-bottom:2px}
+.opt{padding:11px 14px;margin-top:8px}
+#fb{min-height:0;margin-top:6px}#fb p{margin:0 0 4px;font-size:.92rem}
+.btn{margin-top:10px;padding:13px}
+.v{padding:12px;margin-top:8px}.v p{margin-bottom:8px;font-size:.88rem}.v .btn{padding:10px}
+.pol img{max-height:58dvh;object-fit:contain}
+@media (max-height:720px){.deco{display:none}.hill{height:64px}main{padding-bottom:78px}}
 </style></head><body>
 <div id="scene" aria-hidden="true"><div class="stars"></div><div class="moon">🌙</div><div class="fly">🎅🛷🦌🦌🦌</div><svg class="hill" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,55 Q100,15 200,50 T400,40 L400,120 L0,120Z" fill="#cfd9ef"/><path d="M0,88 Q120,58 240,84 T400,78 L400,120 L0,120Z" fill="#f4f7fd"/></svg><div class="deco"><span>⛄</span><span>🌲</span><span>🎄</span><span>🦌</span><span>🌲</span><span>🎁</span></div></div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -100,7 +110,7 @@ p{line-height:1.65;color:var(--ink);margin-bottom:12px}
 
 <svg id="treeSrc" width="0" height="0" style="position:absolute"></svg>
 <template id="treeT">
-<svg id="tree" viewBox="0 0 300 330" role="img" aria-label="Cây thông Noel">
+<div class="tw" id="tw"><svg id="tree" viewBox="0 0 300 330" role="img" aria-label="Cây thông Noel">
   <polygon points="150,30 220,120 80,120" fill="#2a7a5c"/>
   <polygon points="150,80 245,190 55,190" fill="#237052"/>
   <polygon points="150,140 270,265 30,265" fill="#1e5a45"/>
@@ -110,9 +120,10 @@ p{line-height:1.65;color:var(--ink);margin-bottom:12px}
   <circle class="bulb" id="b1" cx="95" cy="170" r="9"/>
   <circle class="bulb" id="b2" cx="210" cy="235" r="9"/>
   <circle class="bulb" id="b3" cx="150" cy="212" r="9"/>
-  <g class="orn" id="o0" data-i="0"><circle r="24" cx="200" cy="160" fill="transparent"/><circle class="b" cx="200" cy="160" r="14"/><text x="200" y="166" text-anchor="middle" font-size="14">📷</text></g>
-  <g class="orn" id="o1" data-i="1"><circle r="24" cx="100" cy="235" fill="transparent"/><circle class="b" cx="100" cy="235" r="14"/><text x="100" y="241" text-anchor="middle" font-size="14">📷</text></g>
+  
+  
 </svg>
+<button type="button" class="orn" data-i="0" style="left:66.7%;top:48.5%" aria-label="Xem ảnh cầu Thuận An">📷</button><button type="button" class="orn" data-i="1" style="left:33.3%;top:71.2%" aria-label="Xem ảnh hồ Thủy Tiên">📷</button></div>
 </template>
 
 <script>
@@ -130,18 +141,18 @@ const V=[
 {t:"Voucher bí mật",d:"Bí mật. Mở ra rồi mới biết.",s:"Hãy hỏi anh",s2:"Bí mật sẽ được bật mí."}
 ];
 const $=id=>document.getElementById(id);
-const tree=$("treeT").content.firstElementChild.cloneNode(true);
-function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));const sl=document.querySelector("#s-"+id+" .slot");if(sl)sl.appendChild(tree);window.scrollTo(0,0)}
-function dodge(b){const w=$("qo").clientWidth-b.offsetWidth;b.style.transition="transform .15s";b.style.transform="translate("+(Math.random()*w-b.offsetLeft)+"px,"+(Math.random()*70)+"px)"}
+const tw=$("treeT").content.firstElementChild.cloneNode(true),tree=tw.querySelector("#tree");
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));const sl=document.querySelector("#s-"+id+" .slot");if(sl)sl.appendChild(tw);window.scrollTo(0,0)}
+function dodge(b){const w=$("qo").clientWidth-b.offsetWidth;b.style.transition="transform .15s";b.style.transform="translate("+(Math.random()*w-b.offsetLeft)+"px,"+(Math.random()*48)+"px)"}
 let qi=0;
 function showQ(){const q=Q[qi];$("qn").textContent="Câu "+(qi+1)+" / "+Q.length;$("qt").textContent=q.q;$("fb").innerHTML="";$("qnext").hidden=true;
- const box=$("qo");box.innerHTML="";box.style.paddingBottom=q.run?"80px":"0";
+ const box=$("qo");box.innerHTML="";box.style.paddingBottom=q.run?"56px":"0";
  q.o.forEach((t,i)=>{const b=document.createElement("button");b.className="opt"+(q.run?" half":"");b.textContent=t;const rn=q.run&&i!==q.a;if(rn){b.onpointerenter=()=>dodge(b);b.onpointerdown=()=>dodge(b)}b.onclick=()=>{if(rn){dodge(b);return}
   if([].concat(q.a).includes(i)){b.classList.add("good");box.querySelectorAll(".opt").forEach(x=>x.disabled=true);tree.querySelector("#b"+qi).classList.add("lit");$("fb").innerHTML="<p>"+q.r+"</p>";const n=$("qnext");n.textContent=qi<Q.length-1?"Câu tiếp":"Xem cây thông";n.hidden=false}
   else{b.classList.add("bad");b.disabled=true;$("fb").innerHTML="<p>"+q.w+"</p>"}};box.appendChild(b)})}
-$("qnext").onclick=()=>{if(qi<Q.length-1){qi++;showQ()}else{tree.classList.add("photos");go("tree")}};
+$("qnext").onclick=()=>{if(qi<Q.length-1){qi++;showQ()}else{tw.classList.add("photos");go("tree")}};
 let seen=0;
-tree.querySelectorAll(".orn").forEach(o=>o.onclick=()=>{const i=+o.dataset.i;$("mi").src=IMG[i];$("mi").alt=PH[i].t;$("mc").textContent=PH[i].t+": "+PH[i].c;$("modal").classList.add("on");if(!o.classList.contains("seen")){o.classList.add("seen");seen++}});
+tw.querySelectorAll(".orn").forEach(o=>o.onclick=()=>{const i=+o.dataset.i;$("mi").src=IMG[i];$("mi").alt=PH[i].t;$("mc").textContent=PH[i].t+": "+PH[i].c;$("modal").classList.add("on");if(!o.classList.contains("seen")){o.classList.add("seen");seen++}});
 $("mx").onclick=()=>{$("modal").classList.remove("on");if(seen>=2)$("tnext").hidden=false};
 $("tnext").onclick=()=>{go("vou")};
 let got=0;
